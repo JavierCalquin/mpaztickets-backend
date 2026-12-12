@@ -57,4 +57,12 @@ public class UsuarioService {
         return repo.findByCorreo(correo)
             .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Usuario no encontrado"));
     }
+
+    public Usuario recuperarContrasena(String correo, String nuevaContrasena) {
+        if (nuevaContrasena == null || nuevaContrasena.length() < 6)
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "La contraseña debe tener al menos 6 caracteres");
+        Usuario u = buscarPorCorreo(correo);
+        u.setContrasena(nuevaContrasena);
+        return repo.save(u);
+    }
 }

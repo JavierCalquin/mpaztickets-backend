@@ -25,6 +25,10 @@ public class UsuarioController {
         return service.login(r.correo(), r.contrasena());
     }
 
+    @PutMapping("/recuperar")
+    public Usuario recuperar(@RequestBody RecuperarRequest r) {
+        return service.recuperarContrasena(r.correo(), r.nuevaContrasena());
+    }
     @GetMapping
     public List<Usuario> listar() {
         return service.listar();
